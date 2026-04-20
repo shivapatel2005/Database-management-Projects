@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark Anomaly Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container blur-glass">
+        <header>
+            <div class="header-left">
+                <div class="logo"></div>
+                <h1>System Performance Dashboard</h1>
+            </div>
+            <div class="status-indicator">
+                <span class="pulse" id="connection-pulse"></span>
+                <span id="connection-status">Connecting...</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="metrics-overview">
+                <div class="metric-card glass-panel" id="cpu-card">
+                    <h3>CPU Usage</h3>
+                    <div class="value" id="cpu-value">--%</div>
+                </div>
+                <div class="metric-card glass-panel" id="memory-card">
+                    <h3>Memory Usage</h3>
+                    <div class="value" id="memory-value">--%</div>
+                </div>
+                <div class="metric-card glass-panel" id="anomaly-card">
+                    <h3>Status</h3>
+                    <div class="value status-normal" id="anomaly-status">NORMAL</div>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-wrapper glass-panel">
+                    <h3>CPU Usage History</h3>
+                    <canvas id="cpuChart"></canvas>
+                </div>
+                <div class="chart-wrapper glass-panel">
+                    <h3>Memory Usage History</h3>
+                    <canvas id="memoryChart"></canvas>
+                </div>
+            </div>
+
+            <div class="anomalies-list glass-panel">
+                <h3>Recent Anomalies <span class="badge" id="anomaly-count">0</span></h3>
+                <div class="table-container">
+                    <table id="anomalies-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>CPU Usage</th>
+                                <th>Memory Usage</th>
+                            </tr>
+                        </thead>
+                        <tbody id="anomalies-body">
+                            <tr class="empty-state">
+                                <td colspan="3">No anomalies detected yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
